@@ -64,3 +64,56 @@ LIMIT 3  ;
 -- 3 rows in set (0.01 sec)
 
 -- mysql>
+
+
+
+-- THE TOTAL OF EVERY CAR 
+
+SELECT RESERVATION.VEHICULE_ID, SUM (PAIEMENT.MONTANT) AS TOTAL
+FROM RESERVATION
+JOIN PAIEMENT
+ON RESERVATION.ID = PAIEMENT.RESERVATION_ID
+GROUP BY RESERVATION.VEHICULE_ID;
+
+-- mysql> SELECT RESERVATION.VEHICULE_ID, SUM(PAIEMENT.MONTANT)
+--     -> AS TOTAL
+--     -> FROM RESERVATION
+--     -> JOIN PAIEMENT
+--     -> ON RESERVATION.ID = PAIEMENT.RESERVATION_ID
+--     -> GROUP BY RESERVATION.VEHICULE_ID;
+-- +-------------+---------+
+-- | VEHICULE_ID | TOTAL   |
+-- +-------------+---------+
+-- |           1 |  225000 |
+-- |           6 | 1220000 |
+-- |           2 |  120000 |
+-- |           5 |  540000 |
+-- |           4 |  224000 |
+-- |           3 |  560000 |
+-- +-------------+---------+
+-- 6 rows in set (0.00 sec)
+
+-- mysql>
+
+
+
+-- UPCOMING ENTRETIENS IN 30 DAYS 
+
+
+SELECT *
+FROM ENTRETIEN 
+WHERE DATE_PREVUE BETWEEN CURDATE() AND DATE_ADD(CURDATE() INTERVAL 30 DAY)
+AND DATE_REALISEE IN NULL; 
+
+-- mysql> SELECT *
+--     -> FROM ENTRETIEN
+--     -> WHERE DATE_PREVUE BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+--     -> AND DATE_REALISEE IS NULL;
+-- +----+-------------+-----------------------+-------------+---------------+--------+-----------------------+
+-- | id | vehicule_id | type                  | date_prevue | date_realisee | cout   | detail                |
+-- +----+-------------+-----------------------+-------------+---------------+--------+-----------------------+
+-- |  6 |           3 | controle technique    | 2026-12-28  | NULL          |  30000 | NULL                  |
+-- |  7 |           4 | courroie distribution | 2027-01-08  | NULL          | 250000 | urgent avant 80000 km |
+-- |  8 |           1 | vidange               | 2027-01-02  | NULL          |  45000 | NULL                  |
+-- +----+-------------+-----------------------+-------------+---------------+--------+-----------------------+
+-- 3 rows in set (0.02 sec)
